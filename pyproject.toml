@@ -1,0 +1,17 @@
+[build-system]
+requires = ["uv_build>=0.9,<0.14"]
+build-backend = "uv_build"
+
+[project]
+name = "labre-client"
+version = "0.1.0a1"
+description = "Labre REST v1 client"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/formicoidea/labre-python"
+
+[tool.uv.build-backend]
+source-include = ["tests/**", "ROUTES.md", "smoke.py"]
