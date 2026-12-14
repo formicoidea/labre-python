@@ -29,6 +29,20 @@ class ClientTest(unittest.TestCase):
         self.client.search({"q": "a b", "title_only": False})
         self.assertEqual(self.http.request.call_args.args[1], "/v1/search?q=a+b&title_only=false")
 
+    def test_nested_paths_and_source_cursors(self):
+        self.replies((200, {}), (200, {}), (200, {"nextCursor": "next ?+/="}), (200, {}))
+        self.client.get_workspace_user("a/b", "u?1")
+        self.assertEqual(self.http.request.call_args.args[1], "/v1/workspaces/a%2Fb/users/u%3F1")
+        self.client.read_block("page", "b/#")
+        self.assertEqual(self.http.request.call_args.args[1], "/v1/pages/page/blocks/b%2F%23")
+        with self.assertRaises(ValueError):
+            self.client.read_block("page", "..")
+        batches = list(self.client.iter_query_source("s", {"baseId": "b", "limit": 1}))
+        self.assertEqual(len(batches), 2)
+        _, path, body, _ = self.http.request.call_args.args
+        self.assertEqual(path, "/v1/sources/s/query")
+        self.assertEqual(json.loads(body), {"baseId": "b", "limit": 1, "cursor": "next ?+/="})
+
     def test_pages(self):
         self.replies((200, {"nextCursor": "a/+"}), (200, {}))
         params = {"limit": 1}

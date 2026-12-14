@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "labre-client"
-version = "0.1.0a1"
+version = "0.1.0a2"
 description = "Labre REST v1 client"
 readme = "README.md"
 requires-python = ">=3.10"

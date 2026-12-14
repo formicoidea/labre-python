@@ -1,6 +1,6 @@
 # Labre pour Python
 
-**Alpha 0.1.0a1**. Le contrat peut évoluer avant la version stable. Le paquet se construit depuis les sources.
+**Alpha 0.1.0a2**. Le contrat peut évoluer avant la version stable. Le paquet se construit depuis les sources.
 
 Python 3.10+ sans dépendance d’exécution. Depuis le dépôt, installez avec `uv pip install .` ou `python -m pip install .`.
 

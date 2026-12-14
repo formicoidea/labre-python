@@ -50,11 +50,16 @@ class Transport:
         self._refresh = refresh
         self.rate_limit = {}
 
-    def _request(self, method, path, id, params):
-        if ":id" in path:
-            if not isinstance(id, str) or id in ("", ".", ".."):
-                raise ValueError("Invalid id")
-            path = path.replace(":id", quote(id, safe=""))
+    def _request(self, method, path, ids, params):
+        segments = path.split("/")
+        values = iter(ids)
+        for i, segment in enumerate(segments):
+            if segment.startswith(":"):
+                value = next(values, None)
+                if not isinstance(value, str) or value in ("", ".", ".."):
+                    raise ValueError("Invalid id")
+                segments[i] = quote(value, safe="")
+        path = "/".join(segments)
         params = params or {}
         body = None
         headers = {}
@@ -109,11 +114,11 @@ class Transport:
                 raise LabreError(response.status, "invalid_response", "Expected a JSON object")
             return data
 
-    def _paginate(self, method, path, id, params):
+    def _paginate(self, method, path, ids, params):
         params = dict(params or {})
         seen = {params.get("cursor")}
         while True:
-            page = self._request(method, path, id, params)
+            page = self._request(method, path, ids, params)
             cursor = page.get("nextCursor")
             yield page
             if cursor is None:
