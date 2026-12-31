@@ -29,6 +29,15 @@ class LabreClient(Transport):
     def set_workspace_property(self, params: dict | None = None):
         return self._request('POST', '/v1/workspace/properties', [], params)
 
+    def list_featured(self, id: str, params: dict | None = None):
+        return self._request('GET', '/v1/pages/:id/featured', [id], params)
+
+    def feature_blocks(self, id: str, params: dict | None = None):
+        return self._request('POST', '/v1/pages/:id/featured', [id], params)
+
+    def resolve_reference(self, id: str, params: dict | None = None):
+        return self._request('POST', '/v1/pages/:id/references/resolve', [id], params)
+
     def search(self, params: dict | None = None):
         return self._request('GET', '/v1/search', [], params)
 
@@ -43,6 +52,12 @@ class LabreClient(Transport):
 
     def create_page(self, params: dict | None = None):
         return self._request('POST', '/v1/pages', [], params)
+
+    def read_dashboard(self, id: str, params: dict | None = None):
+        return self._request('GET', '/v1/dashboards/:id', [id], params)
+
+    def create_dashboard(self, params: dict | None = None):
+        return self._request('POST', '/v1/dashboards', [], params)
 
     def read_page(self, id: str, params: dict | None = None):
         return self._request('GET', '/v1/pages/:id', [id], params)
@@ -64,6 +79,9 @@ class LabreClient(Transport):
 
     def read_block(self, id: str, block_id: str, params: dict | None = None):
         return self._request('GET', '/v1/pages/:id/blocks/:blockId', [id, block_id], params)
+
+    def remove_featured_blocks(self, id: str, params: dict | None = None):
+        return self._request('POST', '/v1/pages/:id/featured/remove', [id], params)
 
     def add_embed(self, id: str, params: dict | None = None):
         return self._request('POST', '/v1/pages/:id/embeds', [id], params)
@@ -92,6 +110,33 @@ class LabreClient(Transport):
     def export(self, id: str, params: dict | None = None):
         return self._request('GET', '/v1/export/:id', [id], params)
 
+    def list_source_readings(self, id: str, params: dict | None = None):
+        return self._request('GET', '/v1/sources/:id/readings/periods', [id], params)
+
+    def read_source_reading(self, id: str, params: dict | None = None):
+        return self._request('GET', '/v1/sources/:id/readings/rows', [id], params)
+
+    def compare_source_readings(self, id: str, params: dict | None = None):
+        return self._request('GET', '/v1/sources/:id/readings/compare', [id], params)
+
+    def configure_source_readings(self, id: str, params: dict | None = None):
+        return self._request('POST', '/v1/sources/:id/readings/configure', [id], params)
+
+    def add_source_reading_row(self, id: str, params: dict | None = None):
+        return self._request('POST', '/v1/sources/:id/readings/add-row', [id], params)
+
+    def set_source_reading_value(self, id: str, params: dict | None = None):
+        return self._request('POST', '/v1/sources/:id/readings/value', [id], params)
+
+    def track_source_reading_property(self, id: str, params: dict | None = None):
+        return self._request('POST', '/v1/sources/:id/readings/track', [id], params)
+
+    def set_source_readings_enabled(self, id: str, params: dict | None = None):
+        return self._request('POST', '/v1/sources/:id/readings/enabled', [id], params)
+
+    def set_source_reading_step(self, id: str, params: dict | None = None):
+        return self._request('POST', '/v1/sources/:id/readings/step', [id], params)
+
     def list_sources(self, params: dict | None = None):
         return self._request('GET', '/v1/sources', [], params)
 
@@ -106,6 +151,24 @@ class LabreClient(Transport):
 
     def iter_query_source(self, id: str, params: dict | None = None):
         return self._paginate('POST', '/v1/sources/:id/query', [id], params)
+
+    def describe_source_readings(self, id: str, params: dict | None = None):
+        return self._request('GET', '/v1/sources/:id/readings', [id], params)
+
+    def create_source_reading(self, id: str, params: dict | None = None):
+        return self._request('POST', '/v1/sources/:id/readings', [id], params)
+
+    def calculate_base_view(self, id: str, params: dict | None = None):
+        return self._request('POST', '/v1/bases/:id/calculate', [id], params)
+
+    def read_base_chart(self, id: str, params: dict | None = None):
+        return self._request('POST', '/v1/bases/:id/chart', [id], params)
+
+    def read_base_feed(self, id: str, params: dict | None = None):
+        return self._request('POST', '/v1/bases/:id/feed', [id], params)
+
+    def iter_read_base_feed(self, id: str, params: dict | None = None):
+        return self._paginate('POST', '/v1/bases/:id/feed', [id], params)
 
     def read_base(self, id: str, params: dict | None = None):
         return self._request('GET', '/v1/bases/:id', [id], params)
@@ -139,6 +202,12 @@ class LabreClient(Transport):
 
     def set_base_view(self, id: str, params: dict | None = None):
         return self._request('POST', '/v1/bases/:id/views', [id], params)
+
+    def feature_frame(self, id: str, params: dict | None = None):
+        return self._request('POST', '/v1/canvases/:id/featured', [id], params)
+
+    def remove_featured_frame(self, id: str, params: dict | None = None):
+        return self._request('POST', '/v1/canvases/:id/featured/remove', [id], params)
 
     def read_canvas(self, id: str, params: dict | None = None):
         return self._request('GET', '/v1/canvases/:id', [id], params)

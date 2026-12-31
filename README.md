@@ -1,6 +1,6 @@
 # Labre pour Python
 
-**Bêta 0.1.0b1**. Le contrat peut évoluer avant la version stable. Le paquet se construit depuis les sources.
+**Bêta 0.1.0b2**. 81 opérations REST et 15 itérateurs paginés. Cette préversion cible le contrat OpenAPI joint à la publication GitHub. Les nouvelles routes nécessitent une API compatible. Le paquet se construit depuis les sources.
 
 Python 3.10+ sans dépendance d’exécution. Depuis le dépôt, installez avec `uv pip install .` ou `python -m pip install .`.
 
